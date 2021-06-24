@@ -16,13 +16,15 @@ module ActsAsOrderedTree
   #     acts_as_ordered_tree :parent_column => :parent_id,
   #                          :position_column => :position,
   #                          :depth_column => :depth,
-  #                          :counter_cache => :children_count
+  #                          :counter_cache => :children_count,
+  #                          :parent_touch => false
   #   end
   def acts_as_ordered_tree(options = {})
     options = {
       :parent_column   => :parent_id,
       :position_column => :position,
-      :depth_column    => :depth
+      :depth_column    => :depth,
+      :parent_touch    => false
     }.merge(options)
 
     class_attribute :acts_as_ordered_tree_options, :instance_writer => false
@@ -77,7 +79,8 @@ module ActsAsOrderedTree
                :class_name => "::#{base_class.name}",
                :foreign_key => options[:parent_column],
                :counter_cache => options[:counter_cache],
-               :inverse_of => (:children unless options[:polymorphic])
+               :inverse_of => (:children unless options[:polymorphic]),
+               :touch => options[:parent_touch]
 
     include ClassMethods
     include InstanceMethods
