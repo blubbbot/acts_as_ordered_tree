@@ -19,12 +19,17 @@ module ActsAsOrderedTree
         Hash[
           :class_name => class_name,
           :foreign_key => tree.columns.parent,
-          :inverse_of => inverse_of
+          :inverse_of => inverse_of,
+          :touch => touch
         ]
       end
 
       def inverse_of
         :children unless tree.options[:polymorphic]
+      end
+
+      def touch
+        !!tree.options[:parent_touch]
       end
     end # class ParentAssociation
   end # class Tree
