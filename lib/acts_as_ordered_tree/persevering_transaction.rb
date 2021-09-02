@@ -62,6 +62,10 @@ module ActsAsOrderedTree
       @callbacks << block if block_given?
     end
 
+    def trigger_transactional_callbacks?
+      true
+    end
+
     # This method is called by AR adapter
     # @api private
     def has_transactional_callbacks?
@@ -74,7 +78,7 @@ module ActsAsOrderedTree
 
     # Marks this transaction as committed and executes its commit callbacks
     # @api private
-    def committed!
+    def committed!(*)
       @callbacks.each { |callback| callback.call }
     end
     self.class.prepend(ActsAsOrderedTree::PerseveringTransaction::State)
