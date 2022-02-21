@@ -49,15 +49,7 @@ module Arel
         super()
       end
 
-      def visit_Arel_Nodes_Case o, *a
-        visit o.conditions, *a
-        visit o.default, *a
-      end
-      alias :visit_Arel_Nodes_When :binary
-      alias :visit_Arel_Nodes_Else :unary
-
-      private
-
+      # private
         def visit(o, _ = nil)
           super
           @block.call o
@@ -247,6 +239,13 @@ module Arel
         def get_dispatch_cache
           DISPATCH
         end
+
+        def visit_Arel_Nodes_Case o, *a
+          visit o.conditions, *a
+          visit o.default, *a
+        end
+        alias :visit_Arel_Nodes_When :binary
+        alias :visit_Arel_Nodes_Else :unary
     end
   end
 end
