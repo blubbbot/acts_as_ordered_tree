@@ -62,17 +62,17 @@ module ActsAsOrderedTree
     #
     # @param [Class] klass
     # @param [Hash] options
-    def self.setup!(klass, options)
-      klass.ordered_tree = new(klass, options).setup
+    def self.setup!(klass, **options)
+      klass.ordered_tree = new(klass, **options).setup
     end
 
     # @param [Class] klass
     # @param [Hash] options
-    def initialize(klass, options)
+    def initialize(klass, **options)
       @klass = klass
       @options = DEFAULT_OPTIONS.merge(options).freeze
-      @columns = Columns.new(klass, @options)
-      @callbacks = Callbacks.new(klass, @options)
+      @columns = Columns.new(klass, **@options)
+      @callbacks = Callbacks.new(klass, **@options)
       @children = ChildrenAssociation.new(self)
       @parent = ParentAssociation.new(self)
       @adapter = Adapters.lookup(klass.connection.adapter_name).new(self)

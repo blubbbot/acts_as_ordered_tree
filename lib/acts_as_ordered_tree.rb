@@ -15,7 +15,7 @@ module ActsAsOrderedTree
   #                          :counter_cache => :children_count
   #   end
   def acts_as_ordered_tree(options = {})
-    Tree.setup!(self, options)
+    Tree.setup!(self, **options)
   end
 
   # @api private

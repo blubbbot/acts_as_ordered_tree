@@ -16,7 +16,7 @@ module ActsAsOrderedTree
                    :before_remove,
                    :after_remove
 
-      def initialize(klass, options)
+      def initialize(klass, **options)
         @klass = klass
         @callbacks = {}
 
