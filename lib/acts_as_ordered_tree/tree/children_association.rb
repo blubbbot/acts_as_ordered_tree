@@ -35,7 +35,7 @@ module ActsAsOrderedTree
         end
 
         Compatibility.version '>= 4.0.0' do
-          klass.has_many(:children, scope, options)
+          klass.has_many(:children, scope, **options)
         end
       end
 

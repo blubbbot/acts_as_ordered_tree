@@ -50,7 +50,7 @@ module ActsAsOrderedTree
                       :counter_cache,
                       :scope
 
-      def initialize(klass, options = {})
+      def initialize(klass, **options)
         @klass = klass
         @columns = { :id => id }
 
