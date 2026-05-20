@@ -31,11 +31,11 @@ module ActsAsOrderedTree
         Compatibility.version '< 4.0.0' do
           opts = options.merge(:conditions => conditions, :order => order)
 
-          klass.has_many(:children, opts)
+          klass.has_many(:children, **opts)
         end
 
         Compatibility.version '>= 4.0.0' do
-          klass.has_many(:children, scope, options)
+          klass.has_many(:children, scope, **options)
         end
       end
 

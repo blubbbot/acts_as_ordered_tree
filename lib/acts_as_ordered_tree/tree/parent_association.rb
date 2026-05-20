@@ -11,7 +11,7 @@ module ActsAsOrderedTree
       # they act like this:
       #   node.parent = new_parent # and here counters are updated, outside of transaction!
       def build
-        klass.belongs_to(:parent, options)
+        klass.belongs_to(:parent, **options)
       end
 
       private
