@@ -60,7 +60,8 @@ module ActsAsOrderedTree
       end
 
       def parent_id_value
-        switch.when(id == record.id, to.parent_id).else(parent_id)
+        # then() quotes the value, so a move to the root writes NULL
+        switch.when(id == record.id).then(to.parent_id).else(parent_id)
       end
 
       def position_value
@@ -78,7 +79,7 @@ module ActsAsOrderedTree
 
       def depth_value
         switch.
-            when(id == record.id, to.depth).
+            when(id == record.id).then(to.depth).
             else(depth)
       end
 

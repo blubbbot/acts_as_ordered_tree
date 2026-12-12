@@ -4,40 +4,45 @@ require 'active_support/core_ext/string/inflections'
 
 module Arel
   module Nodes
-    # Case node
-    #
-    # @example
-    #   switch.when(table[:x].gt(1), table[:y]).else(table[:z])
-    #   # CASE WHEN "table"."x" > 1 THEN "table"."y" ELSE "table"."z" END
-    #   switch.when(table[:x].gt(1)).then(table[:y]).else(table[:z])
-    class Case < Arel::Nodes::NodeExpression
-      attr_reader :conditions, :default
+    # Arel ships its own Case/When/Else since Arel 7 (Rails 5). Only define
+    # these for older versions; redefining Case drops its constructor
+    # argument and breaks Rails' Arel::Predications#when.
+    unless defined?(Arel::Nodes::Case)
+      # Case node
+      #
+      # @example
+      #   switch.when(table[:x].gt(1), table[:y]).else(table[:z])
+      #   # CASE WHEN "table"."x" > 1 THEN "table"."y" ELSE "table"."z" END
+      #   switch.when(table[:x].gt(1)).then(table[:y]).else(table[:z])
+      class Case < Arel::Nodes::NodeExpression
+        attr_reader :conditions, :default
 
-      def initialize
-        @conditions = []
-        @default = nil
+        def initialize
+          @conditions = []
+          @default = nil
+        end
+
+        def when(condition, expression = nil)
+          @conditions << When.new(condition, expression)
+          self
+        end
+
+        def then(expression)
+          @conditions.last.right = expression
+          self
+        end
+
+        def else(expression)
+          @default = Else.new(expression)
+          self
+        end
       end
 
-      def when(condition, expression = nil)
-        @conditions << When.new(condition, expression)
-        self
+      class When < Arel::Nodes::Binary
       end
 
-      def then(expression)
-        @conditions.last.right = expression
-        self
+      class Else < Arel::Nodes::Unary
       end
-
-      def else(expression)
-        @default = Else.new(expression)
-        self
-      end
-    end
-
-    class When < Arel::Nodes::Binary
-    end
-
-    class Else < Arel::Nodes::Unary
     end
   end
 
