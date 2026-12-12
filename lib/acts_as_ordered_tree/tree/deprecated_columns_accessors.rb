@@ -1,3 +1,5 @@
+require 'acts_as_ordered_tree/deprecate'
+
 module ActsAsOrderedTree
   class Tree
     # @deprecated Use `ordered_tree.columns` object
@@ -6,7 +8,7 @@ module ActsAsOrderedTree
         # @api private
         def deprecated_method(method, delegate)
           define_method(method) do
-            ActiveSupport::Deprecation.warn("#{name}.#{method} is deprecated in favor of #{name}.ordered_tree.columns.#{delegate}", caller(1))
+            ActsAsOrderedTree.deprecator.warn("#{name}.#{method} is deprecated in favor of #{name}.ordered_tree.columns.#{delegate}", caller_locations(1))
 
             ordered_tree.columns.send(delegate)
           end

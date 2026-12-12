@@ -39,3 +39,17 @@ end # module ActsAsOrderedTree
 ActiveSupport.on_load(:active_record) do
   extend ActsAsOrderedTree
 end
+
+if defined?(Rails::Railtie)
+  require 'acts_as_ordered_tree/deprecate'
+
+  module ActsAsOrderedTree
+    # Lets the application's deprecation settings (behavior, silencing,
+    # disallowed warnings) apply to this gem's deprecator.
+    class Railtie < Rails::Railtie
+      initializer 'acts_as_ordered_tree.deprecator' do |app|
+        app.deprecators[:acts_as_ordered_tree] = ActsAsOrderedTree.deprecator if app.respond_to?(:deprecators)
+      end
+    end
+  end
+end

@@ -112,6 +112,7 @@ module Arel
           o.children.each { |child| visit child }
         end
         alias :visit_Arel_Nodes_And :nary
+        alias :visit_Arel_Nodes_Or  :nary if defined?(Arel::Nodes::Nary) && Arel::Nodes::Or <= Arel::Nodes::Nary
 
         def binary(o)
           visit o.left
@@ -139,7 +140,7 @@ module Arel
         alias :visit_Arel_Nodes_NotRegexp          :binary
         alias :visit_Arel_Nodes_IsNotDistinctFrom  :binary
         alias :visit_Arel_Nodes_IsDistinctFrom     :binary
-        alias :visit_Arel_Nodes_Or                 :binary
+        alias :visit_Arel_Nodes_Or                 :binary unless defined?(Arel::Nodes::Nary) && Arel::Nodes::Or <= Arel::Nodes::Nary
         alias :visit_Arel_Nodes_OuterJoin          :binary
         alias :visit_Arel_Nodes_Regexp             :binary
         alias :visit_Arel_Nodes_RightOuterJoin     :binary
@@ -285,6 +286,13 @@ module ActsAsOrderedTree
 
         def &(arg)
           And.new [self, arg]
+        end
+
+        # Arel::Nodes::Or is n-ary since Rails 7.2 and takes one array.
+        if defined?(Arel::Nodes::Nary) && Arel::Nodes::Or <= Arel::Nodes::Nary
+          def |(arg)
+            INFIX_OPERATIONS[:|].new [self, arg]
+          end
         end
       end
 
